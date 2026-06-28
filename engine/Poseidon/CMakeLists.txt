@@ -281,11 +281,13 @@ target_link_libraries(Poseidon PRIVATE zstd::libzstd)
 
 # libcurl: the single cross-platform HTTP/HTTPS client for the master-server publisher
 # (Schannel on Windows, OpenSSL elsewhere — see vcpkg.json).
-find_package(CURL CONFIG REQUIRED)
+find_package(CURL REQUIRED)
 target_link_libraries(Poseidon PRIVATE CURL::libcurl)
 
-find_package(Opus CONFIG REQUIRED)
-target_link_libraries(Poseidon PUBLIC Opus::opus)
+#find_package(Opus CONFIG REQUIRED)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(OPUS REQUIRED IMPORTED_TARGET opus)
+target_link_libraries(Poseidon PUBLIC PkgConfig::OPUS)
 
 # libogg + libvorbis (vcpkg).  Vorbisfile is the high-level API that
 # WaveStreamOGG.cpp uses (ov_open_callbacks / ov_read / ov_pcm_seek /
@@ -297,7 +299,7 @@ target_link_libraries(Poseidon PUBLIC Vorbis::vorbisfile Vorbis::vorbis Ogg::ogg
 find_package(CLI11 CONFIG REQUIRED)
 target_link_libraries(Poseidon PRIVATE CLI11::CLI11)
 
-find_package(freetype CONFIG REQUIRED)
+find_package(Freetype REQUIRED)
 target_link_libraries(Poseidon PUBLIC Freetype::Freetype)
 
 # stb — PNGWriter/TGAWriter and textures
@@ -305,9 +307,9 @@ find_package(Stb REQUIRED)
 target_include_directories(Poseidon PRIVATE ${Stb_INCLUDE_DIR})
 
 # mimalloc
-find_package(mimalloc CONFIG REQUIRED)
-target_link_libraries(Poseidon PUBLIC mimalloc-static)
-target_compile_definitions(Poseidon PUBLIC MI_STATIC_LIB)
+find_package(mimalloc REQUIRED)
+target_link_libraries(Poseidon PUBLIC mimalloc)
+target_compile_definitions(Poseidon PUBLIC MI_SHARED_LIB)
 
 # SDL3 — input + window
 find_package(SDL3 CONFIG REQUIRED)
@@ -316,8 +318,24 @@ target_link_libraries(Poseidon PUBLIC SDL3::SDL3)
 target_link_libraries(Poseidon PUBLIC enkiTS::enkiTS)
 
 # ImGui — debug overlay (font tuner panel + GL3 backend hooks)
-find_package(imgui CONFIG REQUIRED)
-target_link_libraries(Poseidon PUBLIC imgui::imgui)
+#find_package(imgui CONFIG REQUIRED)
+set(IMGUI_SOURCES
+        ${CMAKE_SOURCE_DIR}/thirdparty/imgui/imgui.cpp
+        ${CMAKE_SOURCE_DIR}/thirdparty/imgui/imgui_draw.cpp
+        ${CMAKE_SOURCE_DIR}/thirdparty/imgui/imgui_widgets.cpp
+        ${CMAKE_SOURCE_DIR}/thirdparty/imgui/imgui_tables.cpp
+        ${CMAKE_SOURCE_DIR}/thirdparty/imgui/backends/imgui_impl_sdl3.cpp
+        ${CMAKE_SOURCE_DIR}/thirdparty/imgui/backends/imgui_impl_sdlrenderer3.cpp
+        ${CMAKE_SOURCE_DIR}/thirdparty/imgui/misc/freetype/imgui_freetype.cpp
+        ${CMAKE_SOURCE_DIR}/thirdparty/imgui/backends/imgui_impl_opengl3.cpp
+        # ${CMAKE_SOURCE_DIR}/thirdparty/imgui/imgui_demo.cpp
+)
+
+add_library(imgui STATIC ${IMGUI_SOURCES})
+target_include_directories(imgui PUBLIC ${CMAKE_SOURCE_DIR}/thirdparty/imgui)
+target_include_directories(imgui PRIVATE ${FREETYPE_INCLUDE_DIRS})
+target_link_libraries(imgui PRIVATE ${FREETYPE_LIBRARIES})
+target_link_libraries(Poseidon PUBLIC imgui)
 
 # ============================================================
 # C++ Standard

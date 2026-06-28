@@ -16,15 +16,15 @@ target_compile_definitions(PoseidonTetrisTests PRIVATE
     $<$<CONFIG:Debug>:_DEBUG>
 )
 
-find_package(Catch2 3 CONFIG REQUIRED)
+#find_package(Catch2 3 CONFIG REQUIRED)
 find_package(SDL3 CONFIG REQUIRED)
-find_package(freetype CONFIG REQUIRED)
+find_package(Freetype REQUIRED)
 find_package(CLI11 CONFIG REQUIRED)
-find_package(imgui CONFIG REQUIRED)
+#find_package(imgui CONFIG REQUIRED)
 
 target_link_libraries(PoseidonTetrisTests PRIVATE
     GameBase PoseidonGL33 Poseidon PoseidonOpenAL
-    SDL3::SDL3 Freetype::Freetype CLI11::CLI11 imgui::imgui
+    SDL3::SDL3 Freetype::Freetype CLI11::CLI11 imgui
     Catch2::Catch2WithMain
 )
 

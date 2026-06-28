@@ -6,6 +6,8 @@ project(CWR
     DESCRIPTION "Arma: Cold War Assault - Remastered"
 )
 
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -153,7 +155,7 @@ configure_file(
 )
 include_directories(${CMAKE_BINARY_DIR}/generated)
 
-find_package(Catch2 CONFIG REQUIRED)
+#find_package(Catch2 3 CONFIG REQUIRED)
 find_package(enkiTS CONFIG REQUIRED)
 
 # dist/<preset>/{game,viewer,tools} - auto-create on build
@@ -176,6 +178,7 @@ if(DIST_PRESET_NAME MATCHES "^(win|linux)-([^-]+)(-(.*))?$")
 endif()
 set(DIST_DIR "${CMAKE_SOURCE_DIR}/dist/${DIST_PRESET_NAME}")
 
+add_subdirectory(thirdparty/Catch2)
 add_subdirectory(engine/Poseidon)
 add_subdirectory(engine/PoseidonGL33)
 add_subdirectory(engine/PoseidonOpenAL)

@@ -19,9 +19,9 @@ target_compile_definitions(PoseidonStudio PRIVATE
 )
 
 find_package(SDL3 CONFIG REQUIRED)
-find_package(freetype CONFIG REQUIRED)
+find_package(Freetype REQUIRED)
 find_package(CLI11 CONFIG REQUIRED)
-find_package(imgui CONFIG REQUIRED)
+#find_package(imgui CONFIG REQUIRED)
 
 target_link_libraries(PoseidonStudio PRIVATE
     Poseidon
@@ -29,7 +29,7 @@ target_link_libraries(PoseidonStudio PRIVATE
     SDL3::SDL3
     Freetype::Freetype
     CLI11::CLI11
-    imgui::imgui
+    imgui
 )
 
 if(WIN32)
