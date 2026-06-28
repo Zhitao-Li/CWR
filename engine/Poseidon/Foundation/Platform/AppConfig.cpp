@@ -13,9 +13,10 @@
 #include <filesystem>
 #include <stdio.h>
 #include <string.h>
-#include <CLI/Error.hpp>
-#include <CLI/Option.hpp>
-#include <CLI/Validators.hpp>
+#include <CLI/CLI.hpp>
+// #include <CLI/Error.hpp>
+// #include <CLI/Option.hpp>
+// #include <CLI/Validators.hpp>
 #include <algorithm>
 #include <exception>
 #include <system_error>
